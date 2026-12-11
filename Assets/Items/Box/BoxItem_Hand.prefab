@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5193718065818101065}
   - component: {fileID: 7939144374731429052}
   - component: {fileID: 213162778126800080}
+  - component: {fileID: 3807839537302279006}
   m_Layer: 0
   m_Name: BoxItem_Hand
   m_TagString: Untagged
@@ -66,7 +67,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 89574723ce8dfab45a982ed1960b1bcc, type: 2}
+  - {fileID: 2100000, guid: 16dcc548c08d61540beab0e7929d23ab, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -90,3 +91,22 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &3807839537302279006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2164276356412880752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30dd3f801378a6f4084acf8fe927511a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::APlaceableObject
+  placedPrefab: {fileID: 8129451523333780109, guid: de95ca3e337dda941b0e409e0aa70444, type: 3}
+  maxPlaceDistance: 5
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 0
+  validGhostMat: {fileID: 2100000, guid: 2b33a3be42cceda4f943f3c24b777e76, type: 2}
+  invalidGhostMat: {fileID: 2100000, guid: 1e2d110c8a9fcf04d98d73a38bce5b55, type: 2}

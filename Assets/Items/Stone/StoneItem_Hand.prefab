@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5193718065818101065}
   - component: {fileID: 7939144374731429052}
   - component: {fileID: 213162778126800080}
+  - component: {fileID: 1502960393775929456}
   m_Layer: 0
   m_Name: StoneItem_Hand
   m_TagString: Untagged
@@ -90,3 +91,22 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1502960393775929456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2164276356412880752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30dd3f801378a6f4084acf8fe927511a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::APlaceableObject
+  placedPrefab: {fileID: 2164276356412880752, guid: 43a0c38fcc2b66349a8020583ed287b5, type: 3}
+  maxPlaceDistance: 5
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 128
+  validGhostMat: {fileID: 2100000, guid: 2b33a3be42cceda4f943f3c24b777e76, type: 2}
+  invalidGhostMat: {fileID: 2100000, guid: 1e2d110c8a9fcf04d98d73a38bce5b55, type: 2}

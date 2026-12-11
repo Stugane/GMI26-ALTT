@@ -46,9 +46,9 @@ public class AStorageChest : MonoBehaviour, IInteractable
 
     void OpenChest()
     {
+        AInventory.instance.ToggleInventory();
         isOpen = true;
         chestUI.SetActive(true);
-        AInventory.instance.ToggleInventory();
 
         for(int i = 0; i < slots.Length; i++)
         {
@@ -61,8 +61,10 @@ public class AStorageChest : MonoBehaviour, IInteractable
         }
     }
 
-    void CloseChest()
+    public void CloseChest()
     {
+        if (!isOpen) return;
+
         isOpen = false;
 
         for(int i = 0; i < slots.Length; i++)

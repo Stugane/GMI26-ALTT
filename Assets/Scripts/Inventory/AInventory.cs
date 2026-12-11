@@ -6,6 +6,8 @@ using Unity.VisualScripting;
 
 public class AInventory : MonoBehaviour
 {
+    public static AInventory instance;
+
     [Header("Items")]
     [Tooltip("Stone")]
     public AItemSO loot1;
@@ -76,6 +78,8 @@ public class AInventory : MonoBehaviour
 
     private void Awake()
     {
+        instance = this;
+
         //Array test
         //inventorySlots = inventorySlotParent.GetComponentsInChildren<ASlot>();
         //hotbarSlots = hotbarObj.GetComponentsInChildren<ASlot>();
@@ -137,6 +141,12 @@ public class AInventory : MonoBehaviour
         container.SetActive(!container.activeInHierarchy);
         //Cursor.lockState = Cursor.lockState == CursorLockMode.Locked ? CursorLockMode.None : CursorLockMode.Locked;
         //Cursor.visible = !Cursor.visible;
+
+        AStorageChest[] storageChests = FindObjectsByType<AStorageChest>(FindObjectsSortMode.None);
+        for(int i = 0; i < storageChests.Length; i++)
+        {
+            storageChests[i].CloseChest();
+        }
     }
 
     public void AddItem(AItemSO itemToAdd, int amount)
@@ -577,5 +587,23 @@ public class AInventory : MonoBehaviour
         }
 
         return true;
+    }
+
+    public void ConsumeEquippedItem(int amount = 1)
+    {
+        ASlot equippedSlot = hotbarSlots[equippedHotbarIndex];
+
+        if(!equippedSlot.HasItem()) return;
+
+        int newAmount = equippedSlot.GetAmount() - amount;
+
+        if (newAmount <= 0)
+        {
+            equippedSlot.ClearSlot();
+        }
+        else
+        {
+            equippedSlot.SetItem(equippedSlot.GetItem(), newAmount);
+        }
     }
 }

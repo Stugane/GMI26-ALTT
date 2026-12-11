@@ -30,6 +30,9 @@ public class AInteractor : MonoBehaviour
 
     void DetectInteractable()
     {
+        //TODO
+        //Change it so that it works with top down view
+
         Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
 
         if(Physics.Raycast(ray, out RaycastHit hit, interactRange))
