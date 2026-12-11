@@ -24,6 +24,8 @@ public class AInventory : MonoBehaviour
 
     public GameObject container;
 
+    public Transform chestUI;
+
     [Space(15)]
 
     [Header("Item Interaction")]
@@ -55,6 +57,7 @@ public class AInventory : MonoBehaviour
     public ARecipe[] allRecipes = new ARecipe[0]; //Change to higher number if you want to add more recipes
     public Transform craftingGrid;
     public GameObject craftingBTNprefab;
+    public GameObject itemNeededUIPrefab;
 
     //array test
     //private ASlot[] allSlots = new ASlot[24];
@@ -64,6 +67,7 @@ public class AInventory : MonoBehaviour
     private List<ASlot> allSlots = new List<ASlot>();
     private List<AItem> nearbyItems = new List<AItem>();
     private List<ASlot> hotbarSlots = new List<ASlot>();
+    private List<ASlot> chestUISlots = new List<ASlot>();
 
     private ASlot draggedSlot = null;
 
@@ -78,6 +82,7 @@ public class AInventory : MonoBehaviour
 
         inventorySlots.AddRange(inventorySlotParent.GetComponentsInChildren<ASlot>());
         hotbarSlots.AddRange(hotbarObj.GetComponentsInChildren<ASlot>());
+        chestUISlots.AddRange(chestUI.GetComponentsInChildren<ASlot>());
 
         allSlots.AddRange(inventorySlots);
         allSlots.AddRange(hotbarSlots);
@@ -85,6 +90,8 @@ public class AInventory : MonoBehaviour
         Debug.Log("Inventory slots: " + inventorySlots.Count);
         Debug.Log("Hotbar slots: " + hotbarSlots.Count);
         Debug.Log("All slots: " + allSlots.Count);
+
+        chestUI.gameObject.SetActive(false);
 
         PopulateCraftingGrid();
     }
@@ -105,9 +112,7 @@ public class AInventory : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Tab))
         {
-            container.SetActive(!container.activeInHierarchy);
-            //Cursor.lockState = Cursor.lockState == CursorLockMode.Locked ? CursorLockMode.None : CursorLockMode.Locked;
-            //Cursor.visible = !Cursor.visible;
+            ToggleInventory();
         }
 
         /*
@@ -125,6 +130,13 @@ public class AInventory : MonoBehaviour
         UpdateHotbarOpacity();
 
         UpdateItemDescription();
+    }
+
+    public void ToggleInventory()
+    {
+        container.SetActive(!container.activeInHierarchy);
+        //Cursor.lockState = Cursor.lockState == CursorLockMode.Locked ? CursorLockMode.None : CursorLockMode.Locked;
+        //Cursor.visible = !Cursor.visible;
     }
 
     public void AddItem(AItemSO itemToAdd, int amount)
@@ -233,6 +245,11 @@ public class AInventory : MonoBehaviour
                 return s;
         }
 
+        foreach(ASlot s in chestUISlots)
+        {
+            if (s.hovering)
+                return s;
+        }
         return null;
     }
 
@@ -494,6 +511,13 @@ public class AInventory : MonoBehaviour
             btn.interactable = CanCraft(recipe);
             btn.onClick.RemoveAllListeners();
             btn.onClick.AddListener(() => Craft(recipe));
+
+            foreach(Ingredient ingredient in recipe.ingredients)
+            {
+                GameObject neededItem = Instantiate(itemNeededUIPrefab, btnObj.transform.GetChild(1));
+                neededItem.GetComponent<Image>().sprite = ingredient.item.icon;
+                neededItem.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = "x" + ingredient.amount.ToString();
+            }
         }
     }
 
