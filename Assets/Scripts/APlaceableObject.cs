@@ -43,6 +43,41 @@ public class APlaceableObject : MonoBehaviour
             r.material = invalidGhostMat;
     }
 
+    /* this could work?
+    private void UpdateGhostPositionAndValidity()
+    {
+        Camera cam = Camera.main;
+
+        Ray ray = cam.ScreenPointToRay(Input.mousePosition);
+
+        if (Physics.Raycast(ray, out RaycastHit hit, 1000f, groundMask))
+        {
+            ghostObject.transform.position = hit.point;
+            ghostObject.transform.rotation = Quaternion.identity;
+
+            canPlace = ValidatePlacement(hit);
+
+            UpdateGhostMaterial(canPlace);
+            return;
+        }
+
+        canPlace = false;
+        UpdateGhostMaterial(canPlace);
+    }
+
+
+    private bool ValidatePlacement(RaycastHit groundHit)
+    {
+        if (Vector3.Distance(transform.position, groundHit.point) > maxPlaceDistance)
+            return false;
+
+        if (Vector3.Angle(groundHit.normal, Vector3.up) > 40f)
+            return false;
+
+        return true;
+    }*/
+
+    
     private void UpdateGhostPositionAndValidity()
     {
         //TODO

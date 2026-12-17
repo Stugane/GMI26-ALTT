@@ -28,6 +28,37 @@ public class AInteractor : MonoBehaviour
         }
     }
 
+    /* could work?
+    void DetectInteractable()
+    {
+        Camera cam = Camera.main;
+
+        Ray ray = cam.ScreenPointToRay(Input.mousePosition);
+
+        if (Physics.Raycast(ray, out RaycastHit hit, 100f))
+        {
+            IInteractable interactable = hit.collider.GetComponentInParent<IInteractable>();
+
+            if (interactable != null)
+            {
+                float distance = Vector3.Distance(
+                    transform.position,
+                    hit.collider.transform.position
+                );
+
+                if (distance <= interactRange)
+                {
+                    currentInteractable = interactable;
+                    interactUI.SetActive(true);
+                    return;
+                }
+            }
+        }
+
+        currentInteractable = null;
+        interactUI.SetActive(false);
+    }*/
+    
     void DetectInteractable()
     {
         //TODO
