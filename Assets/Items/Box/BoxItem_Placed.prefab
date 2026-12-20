@@ -126,4 +126,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AStorageChest
   chestSize: 15
-  storedItems: []
+  storedItems:
+  - item: {fileID: 0}
+    amount: 0

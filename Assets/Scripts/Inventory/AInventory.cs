@@ -142,8 +142,8 @@ public class AInventory : MonoBehaviour
         //Cursor.lockState = Cursor.lockState == CursorLockMode.Locked ? CursorLockMode.None : CursorLockMode.Locked;
         //Cursor.visible = !Cursor.visible;
 
-        AStorageChest[] storageChests = FindObjectsByType<AStorageChest>(FindObjectsSortMode.None);
-        for(int i = 0; i < storageChests.Length; i++)
+        AStorageChest[] storageChests = FindObjectsByType<AStorageChest>(FindObjectsInactive.Include);
+        for (int i = 0; i < storageChests.Length; i++)
         {
             storageChests[i].CloseChest();
         }
@@ -475,11 +475,36 @@ public class AInventory : MonoBehaviour
         if (!equippedSlot.HasItem()) return;
 
         AItemSO item = equippedSlot.GetItem();
-        if(item.handItemPrefab == null) return;
+        if (hand == null)
+        {
+            GameObject player = GameObject.FindWithTag("Player"); // Make sure capitalization matches your tag ("Player" vs "player")
+            if (player != null)
+            {
+                foreach (Transform child in player.GetComponentsInChildren<Transform>(true))
+                {
+                    if (child.name == "HandEquip")
+                    {
+                        hand = child;
+                        break;
+                    }
+                }
+            }
+        }
 
-        currentHandItem = Instantiate(item.handItemPrefab, hand);
-        currentHandItem.transform.localPosition = Vector3.zero;
-        currentHandItem.transform.localRotation = Quaternion.identity;
+        // Then parent and snap your item to HandEquip:
+        if (hand != null)
+        {
+            if (currentHandItem != null) Destroy(currentHandItem);
+
+            currentHandItem = Instantiate(item.handItemPrefab, hand);
+            currentHandItem.transform.localPosition = Vector3.zero;
+            currentHandItem.transform.localRotation = Quaternion.identity;
+        }
+        //if (item.handItemPrefab == null) return;
+
+        //currentHandItem = Instantiate(item.handItemPrefab, hand);
+        //currentHandItem.transform.localPosition = Vector3.zero;
+        //currentHandItem.transform.localRotation = Quaternion.identity;
     }
 
     private void UpdateItemDescription()

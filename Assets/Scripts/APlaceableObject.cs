@@ -43,7 +43,7 @@ public class APlaceableObject : MonoBehaviour
             r.material = invalidGhostMat;
     }
 
-    /* this could work?
+     //this could work?
     private void UpdateGhostPositionAndValidity()
     {
         Camera cam = Camera.main;
@@ -75,49 +75,49 @@ public class APlaceableObject : MonoBehaviour
             return false;
 
         return true;
-    }*/
-
-    
-    private void UpdateGhostPositionAndValidity()
-    {
-        //TODO
-        //Change it so that it works with topdown view
-
-        Camera cam = Camera.main;
-
-        Ray forwardRay = new Ray(cam.transform.position, cam.transform.forward);
-
-        if (Physics.Raycast(forwardRay, out RaycastHit forwardHit, maxPlaceDistance))
-        {
-            Vector3 downRayStart = forwardHit.point + Vector3.up * 3f;
-
-            if (Physics.Raycast(downRayStart, Vector3.down, out RaycastHit downHit, 10f, groundMask))
-            {
-                ghostObject.transform.position = downHit.point;
-                ghostObject.transform.rotation = Quaternion.identity;
-
-                canPlace = ValidatePlacement(downHit);
-
-                UpdateGhostMaterial(canPlace);
-                return;
-            }
-        }
-
-        canPlace = false;
-        UpdateGhostMaterial(canPlace);
-        ghostObject.transform.position = cam.transform.position + cam.transform.forward * (maxPlaceDistance * 0.5f);
     }
 
-    private bool ValidatePlacement(RaycastHit groundHit)
-    {
-        if (groundHit.distance > 5f)
-            return false;
 
-        if (Vector3.Angle(groundHit.normal, Vector3.up) > 40f)
-            return false;
+    //private void UpdateGhostPositionAndValidity()
+    //{
+    //    //TODO
+    //    //Change it so that it works with topdown view
 
-        return true;
-    }
+    //    Camera cam = Camera.main;
+
+    //    Ray forwardRay = new Ray(cam.transform.position, cam.transform.forward);
+
+    //    if (Physics.Raycast(forwardRay, out RaycastHit forwardHit, maxPlaceDistance))
+    //    {
+    //        Vector3 downRayStart = forwardHit.point + Vector3.up * 3f;
+
+    //        if (Physics.Raycast(downRayStart, Vector3.down, out RaycastHit downHit, 10f, groundMask))
+    //        {
+    //            ghostObject.transform.position = downHit.point;
+    //            ghostObject.transform.rotation = Quaternion.identity;
+
+    //            canPlace = ValidatePlacement(downHit);
+
+    //            UpdateGhostMaterial(canPlace);
+    //            return;
+    //        }
+    //    }
+
+    //    canPlace = false;
+    //    UpdateGhostMaterial(canPlace);
+    //    ghostObject.transform.position = cam.transform.position + cam.transform.forward * (maxPlaceDistance * 0.5f);
+    //}
+
+    //private bool ValidatePlacement(RaycastHit groundHit)
+    //{
+    //    if (groundHit.distance > 5f)
+    //        return false;
+
+    //    if (Vector3.Angle(groundHit.normal, Vector3.up) > 40f)
+    //        return false;
+
+    //    return true;
+    //}
 
     private void UpdateGhostMaterial(bool canPlace)
     {

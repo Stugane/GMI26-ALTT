@@ -1,4 +1,5 @@
 using UnityEngine;
+using static UnityEngine.UI.Image;
 
 public interface IInteractable
 {
@@ -28,7 +29,7 @@ public class AInteractor : MonoBehaviour
         }
     }
 
-    /* could work?
+    //could work?
     void DetectInteractable()
     {
         Camera cam = Camera.main;
@@ -57,28 +58,28 @@ public class AInteractor : MonoBehaviour
 
         currentInteractable = null;
         interactUI.SetActive(false);
-    }*/
-    
-    void DetectInteractable()
-    {
-        //TODO
-        //Change it so that it works with top down view
-
-        Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
-
-        if(Physics.Raycast(ray, out RaycastHit hit, interactRange))
-        {
-            IInteractable interactable = hit.collider.GetComponent<IInteractable>();
-
-            if(interactable != null)
-            {
-                currentInteractable = interactable;
-                interactUI.SetActive(true);
-                return;
-            }
-        }
-
-        currentInteractable = null;
-        interactUI.SetActive(false);
     }
+
+    //void DetectInteractable()
+    //{
+    //    //TODO
+    //    //Change it so that it works with top down view
+    //    Vector3 origin = transform.position + Vector3.up * 1f;
+    //    Ray ray = new Ray(origin, transform.forward);
+
+    //    if(Physics.Raycast(ray, out RaycastHit hit, interactRange))
+    //    {
+    //        IInteractable interactable = hit.collider.GetComponent<IInteractable>();
+
+    //        if(interactable != null)
+    //        {
+    //            currentInteractable = interactable;
+    //            interactUI.SetActive(true);
+    //            return;
+    //        }
+    //    }
+
+    //    currentInteractable = null;
+    //    interactUI.SetActive(false);
+    //}
 }

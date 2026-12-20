@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 4768164164413586393}
   - component: {fileID: 4094273953735497991}
   - component: {fileID: 7845051238795105912}
-  - component: {fileID: 6573630224846848605}
   - component: {fileID: 8199618121384611947}
+  - component: {fileID: -4997750231018938560}
   m_Layer: 0
   m_Name: BoxItem
   m_TagString: Untagged
@@ -114,20 +114,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &6573630224846848605
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8129451523333780109}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca5b9d0fb8075824b9d30d25ddd88c71, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AItem
-  item: {fileID: 11400000, guid: c8716143e18d190428a481815feba440, type: 2}
-  amount: 1
 --- !u!54 &8199618121384611947
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -155,3 +141,21 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &-4997750231018938560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8129451523333780109}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 983c6c46217b2cf40955799e059856bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AStorageChest
+  chestSize: 15
+  storedItems:
+  - item: {fileID: 11400000, guid: d02e06c18503d7349b2a93d4d9b93997, type: 2}
+    amount: 0
+  - item: {fileID: 11400000, guid: 3dd191e66695b564db72f87f1778e93d, type: 2}
+    amount: 0
