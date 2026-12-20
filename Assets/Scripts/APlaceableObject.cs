@@ -43,7 +43,7 @@ public class APlaceableObject : MonoBehaviour
             r.material = invalidGhostMat;
     }
 
-     //this could work?
+    //this could work?
     private void UpdateGhostPositionAndValidity()
     {
         Camera cam = Camera.main;

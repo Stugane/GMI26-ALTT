@@ -477,7 +477,7 @@ public class AInventory : MonoBehaviour
         AItemSO item = equippedSlot.GetItem();
         if (hand == null)
         {
-            GameObject player = GameObject.FindWithTag("Player"); // Make sure capitalization matches your tag ("Player" vs "player")
+            GameObject player = GameObject.FindWithTag("Player");
             if (player != null)
             {
                 foreach (Transform child in player.GetComponentsInChildren<Transform>(true))
@@ -491,7 +491,6 @@ public class AInventory : MonoBehaviour
             }
         }
 
-        // Then parent and snap your item to HandEquip:
         if (hand != null)
         {
             if (currentHandItem != null) Destroy(currentHandItem);
