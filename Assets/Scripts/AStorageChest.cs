@@ -19,22 +19,37 @@ public class AStorageChest : MonoBehaviour, IInteractable
     private bool isOpen;
 
     private void Awake()
+{
+    storedItems = new ChestItem[chestSize];
+
+    for (int i = 0; i < chestSize; i++)
     {
-        storedItems = new ChestItem[chestSize];
-
-        for(int i = 0; i < chestSize; i++)
-        {
-            storedItems[i] = new ChestItem();
-        }
-
-        if(chestUI == null)
-        {
-            chestUI = AInventory.instance.chestUI.gameObject;
-            slots = chestUI.GetComponentsInChildren<ASlot>(true);
-
-            chestUI.SetActive(false);
-        }
+        storedItems[i] = new ChestItem();
     }
+}
+
+private void Start()
+{
+    if (AInventory.instance == null)
+    {
+        Debug.LogError("AInventory instance is NULL!");
+        return;
+    }
+
+    if (AInventory.instance.chestUI == null)
+    {
+        Debug.LogError("Chest UI is not assigned in AInventory!");
+        return;
+    }
+
+    chestUI = AInventory.instance.chestUI.gameObject;
+
+    slots = chestUI.GetComponentsInChildren<ASlot>(true);
+
+    chestUI.SetActive(false);
+
+    Debug.Log("Chest initialized successfully!");
+}
 
     public void Interact()
     {
@@ -46,11 +61,15 @@ public class AStorageChest : MonoBehaviour, IInteractable
 
     void OpenChest()
     {
-        AInventory.instance.ToggleInventory();
+        Debug.Log("Opening chest!");
+
+        AInventory.instance.container.SetActive(true);
+
         isOpen = true;
+
         chestUI.SetActive(true);
 
-        for(int i = 0; i < slots.Length; i++)
+        for (int i = 0; i < slots.Length; i++)
         {
             var data = storedItems[i];
 
@@ -60,6 +79,7 @@ public class AStorageChest : MonoBehaviour, IInteractable
                 slots[i].ClearSlot();
         }
     }
+
 
     public void CloseChest()
     {

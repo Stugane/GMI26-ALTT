@@ -1,5 +1,4 @@
 using UnityEngine;
-using static UnityEngine.UI.Image;
 
 public interface IInteractable
 {
@@ -8,78 +7,70 @@ public interface IInteractable
 
 public class AInteractor : MonoBehaviour
 {
-    public float interactRange = 3f;
-
-    public GameObject interactUI;
+    private GameObject interactUI;
 
     private IInteractable currentInteractable;
 
     void Start()
     {
-        interactUI.SetActive(false);
+        // Automatically find the interaction UI
+        GameObject ui = GameObject.Find("Interact");
+
+        if (ui != null)
+        {
+            interactUI = ui;
+            interactUI.SetActive(false);
+        }
+        else
+        {
+            Debug.LogWarning("Interact UI not found!");
+        }
     }
 
     void Update()
     {
-        DetectInteractable();
-
-        if(currentInteractable != null && Input.GetKeyDown(KeyCode.E))
+        if (currentInteractable != null &&
+            Input.GetKeyDown(KeyCode.E))
         {
             currentInteractable.Interact();
         }
     }
 
-    //could work?
-    //void DetectInteractable()
-    //{
-    //    Camera cam = Camera.main;
-
-    //    Ray ray = cam.ScreenPointToRay(Input.mousePosition);
-
-    //    if (Physics.Raycast(ray, out RaycastHit hit, 100f))
-    //    {
-    //        IInteractable interactable = hit.collider.GetComponentInParent<IInteractable>();
-
-    //        if (interactable != null)
-    //        {
-    //            float distance = Vector3.Distance(
-    //                transform.position,
-    //                hit.collider.transform.position
-    //            );
-
-    //            if (distance <= interactRange)
-    //            {
-    //                currentInteractable = interactable;
-    //                interactUI.SetActive(true);
-    //                return;
-    //            }
-    //        }
-    //    }
-
-    //    currentInteractable = null;
-    //    interactUI.SetActive(false);
-    //}
-
-    void DetectInteractable()
+    private void OnTriggerEnter(Collider other)
     {
-        //TODO
-        //Change it so that it works with top down view
-        Vector3 origin = transform.position + Vector3.up * 1f;
-        Ray ray = new Ray(origin, transform.forward);
+        IInteractable interactable =
+            other.GetComponentInParent<IInteractable>();
 
-        if (Physics.Raycast(ray, out RaycastHit hit, interactRange))
+        if (interactable != null)
         {
-            IInteractable interactable = hit.collider.GetComponent<IInteractable>();
+            currentInteractable = interactable;
 
-            if (interactable != null)
+            if (interactUI != null)
             {
-                currentInteractable = interactable;
                 interactUI.SetActive(true);
-                return;
             }
         }
+    }
 
-        currentInteractable = null;
-        interactUI.SetActive(false);
+    private void OnTriggerExit(Collider other)
+    {
+        IInteractable interactable =
+            other.GetComponentInParent<IInteractable>();
+
+        if (interactable != null &&
+            interactable == currentInteractable)
+        {
+            if (interactable is AStorageChest chest)
+            {
+                chest.CloseChest();
+            }
+
+            currentInteractable = null;
+
+            if (interactUI != null)
+            {
+                interactUI.SetActive(false);
+            }
+        }
     }
 }

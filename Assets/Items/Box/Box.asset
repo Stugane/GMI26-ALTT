@@ -17,4 +17,4 @@ MonoBehaviour:
   maxStackSize: 10
   itemPrefab: {fileID: 8129451523333780109, guid: 51fe56e1f3bee864397fe7cc7153d4ea, type: 3}
   handItemPrefab: {fileID: 2164276356412880752, guid: 6f422fb4e1d6a5a4f9cd4b8db0834d27, type: 3}
-  description: This could be used to craft something.
+  description: This can store items.

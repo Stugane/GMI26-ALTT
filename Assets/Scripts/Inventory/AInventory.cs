@@ -67,9 +67,11 @@ public class AInventory : MonoBehaviour
     //private ASlot[] hotbarSlots = new ASlot[6];
     private List<ASlot> inventorySlots = new List<ASlot>();
     private List<ASlot> allSlots = new List<ASlot>();
-    private List<AItem> nearbyItems = new List<AItem>();
+    [SerializeField] private List<AItem> nearbyItems = new List<AItem>();
     private List<ASlot> hotbarSlots = new List<ASlot>();
     private List<ASlot> chestUISlots = new List<ASlot>();
+
+    public TextMeshProUGUI pickUpText;
 
     private ASlot draggedSlot = null;
 
@@ -99,6 +101,11 @@ public class AInventory : MonoBehaviour
 
         PopulateCraftingGrid();
     }
+    private void Start()
+    {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }   
 
     // Update is called once per frame
     void Update()
@@ -119,11 +126,20 @@ public class AInventory : MonoBehaviour
             ToggleInventory();
         }
 
-        /*
-        DetectLookedAtItem();
-        */
+        if(nearbyItems.Count > 0)
+        {
+            pickUpText.enabled = true;
+        }
+        else
+        {
+            pickUpText.enabled = false;
+        }
 
-        Pickup();
+            /*
+            DetectLookedAtItem();
+            */
+
+            Pickup();
 
         StartDrag();
         UpdateDragItemDestination();
@@ -455,11 +471,38 @@ public class AInventory : MonoBehaviour
 
         if (prefab == null) return;
 
-        GameObject dropped = Instantiate(prefab, Camera.main.transform.position + Camera.main.transform.forward, Quaternion.identity);
+        // Find the player currently in the scene
+        AInteractor player = FindFirstObjectByType<AInteractor>();
+
+        if (player == null)
+        {
+            Debug.LogWarning("Player not found!");
+            return;
+        }
+
+        // Get the player's CURRENT position
+        Vector3 playerPosition = player.transform.position;
+
+        // Drop slightly next to the player
+        Vector3 dropPosition = playerPosition + new Vector3(1.5f, 1f, 0f);
+
+        Debug.Log("Current player position: " + playerPosition);
+        Debug.Log("Item drop position: " + dropPosition);
+
+        // Spawn the dropped item
+        GameObject dropped = Instantiate(
+            prefab,
+            dropPosition,
+            Quaternion.identity
+        );
 
         AItem item = dropped.GetComponent<AItem>();
-        item.item = itemSO;
-        item.amount = equippedSlot.GetAmount();
+
+        if (item != null)
+        {
+            item.item = itemSO;
+            item.amount = equippedSlot.GetAmount();
+        }
 
         equippedSlot.ClearSlot();
 

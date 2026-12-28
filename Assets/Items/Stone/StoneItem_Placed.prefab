@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 7939144374731429052}
   - component: {fileID: 213162778126800080}
   - component: {fileID: 5206721569736724608}
+  - component: {fileID: -1830834730545669732}
+  - component: {fileID: 5151340403111963007}
   m_Layer: 0
   m_Name: StoneItem_Placed
   m_TagString: Untagged
@@ -106,9 +108,44 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3, y: 3, z: 3}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!65 &-1830834730545669732
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2164276356412880752}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &5151340403111963007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2164276356412880752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca5b9d0fb8075824b9d30d25ddd88c71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AItem
+  item: {fileID: 11400000, guid: 3dd191e66695b564db72f87f1778e93d, type: 2}
+  amount: 1

@@ -52,7 +52,7 @@ public class APlaceableObject : MonoBehaviour
 
         if (Physics.Raycast(ray, out RaycastHit hit, 1000f, groundMask))
         {
-            ghostObject.transform.position = hit.point;
+            ghostObject.transform.position = new Vector3(hit.point.x, hit.point.y + (ghostObject.GetComponent<Renderer>().bounds.size.y / 2), hit.point.z);
             ghostObject.transform.rotation = Quaternion.identity;
 
             canPlace = ValidatePlacement(hit);
